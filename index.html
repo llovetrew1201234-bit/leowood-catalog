@@ -2,20 +2,23 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>LEOWOOD E-Catalog | Floor & Door Solution</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LEOWOOD Flipbook Catalog | Floor & Door Solution</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.min.js"></script>
   <style>
     :root {
       --leo-green: #154734;
-      --leo-green-dark: #0d2f22;
+      --leo-green-dark: #0c2b1f;
       --leo-gold: #c59b52;
-      --bg-dark: #141716;
+      --bg-dark: #121514;
+      --bg-stage: #1a1e1d;
       --surface: #ffffff;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
     }
 
     * {
@@ -38,21 +41,22 @@
 
     .topbar {
       background: var(--surface);
+      color: #1f2937;
       border-bottom: 3px solid var(--leo-gold);
-      padding: 10px 16px;
+      padding: 9px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-      z-index: 20;
+      gap: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      z-index: 30;
       flex-shrink: 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
 
@@ -60,29 +64,27 @@
       background: linear-gradient(135deg, var(--leo-green), var(--leo-green-dark));
       color: #ffffff;
       font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.8px;
-      padding: 6px 11px;
+      font-size: 14px;
+      letter-spacing: 0.7px;
+      padding: 6px 10px;
       border-radius: 8px;
       line-height: 1;
-      border: 1px solid rgba(197, 155, 82, 0.5);
+      border: 1px solid rgba(197, 155, 82, 0.55);
     }
 
-    .brand-sub {
+    .brand-title {
       font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: #4b5563;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .switcher {
       display: inline-flex;
       background: #eef1f0;
-      padding: 4px;
+      padding: 3px;
       border-radius: 10px;
-      gap: 4px;
+      gap: 3px;
       flex-shrink: 0;
     }
 
@@ -91,9 +93,9 @@
       background: transparent;
       color: #374151;
       font-family: 'Prompt', sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      padding: 7px 14px;
+      padding: 6px 12px;
       border-radius: 7px;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -106,92 +108,148 @@
       box-shadow: 0 2px 6px rgba(21, 71, 52, 0.3);
     }
 
-    .actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .btn-outline {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--leo-green);
-      background: #ffffff;
-      border: 1.5px solid var(--leo-green);
-      padding: 6px 11px;
-      border-radius: 8px;
-      transition: all 0.18s ease;
-      white-space: nowrap;
-    }
-
-    .btn-outline:hover {
-      background: #f2f7f5;
-    }
-
     .btn-line {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
       color: #ffffff;
       background: #06c755;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 8px;
-      transition: opacity 0.18s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    .btn-line:hover {
-      opacity: 0.92;
-    }
-
-    .viewer-container {
+    .stage {
       position: relative;
       flex: 1;
       width: 100%;
-      height: 100%;
-      background: #1c1f1e;
+      background: radial-gradient(circle at center, #232927 0%, var(--bg-stage) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
     }
 
-    iframe {
+    #bookMount {
+      display: flex;
+      align-items: center;
+      justify-content: center;
       width: 100%;
       height: 100%;
-      border: none;
-      display: block;
-      background: #242827;
     }
 
-    .loading-overlay {
+    .stf__wrapper {
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+    }
+
+    .book-page {
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .book-page canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(20, 24, 23, 0.78);
+      color: #ffffff;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 15;
+      transition: all 0.18s ease;
+    }
+
+    .nav-arrow:hover {
+      background: var(--leo-green);
+      border-color: var(--leo-gold);
+    }
+
+    .nav-arrow.prev { left: 12px; }
+    .nav-arrow.next { right: 12px; }
+
+    .bottombar {
+      background: #101312;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .page-indicator {
+      font-size: 12.5px;
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ctrl-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      font-family: 'Prompt', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .overlay-box {
       position: absolute;
       inset: 0;
-      background: #1c1f1e;
+      background: rgba(20, 23, 22, 0.94);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 12px;
-      color: #e5e7eb;
-      font-size: 14px;
-      z-index: 10;
-      transition: opacity 0.25s ease;
+      padding: 20px;
+      text-align: center;
+      z-index: 25;
     }
 
-    .loading-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
+    .overlay-box.hidden {
+      display: none;
     }
 
     .spinner {
       width: 34px;
       height: 34px;
-      border: 3px solid rgba(255, 255, 255, 0.16);
+      border: 3px solid rgba(255, 255, 255, 0.15);
       border-top-color: var(--leo-gold);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
@@ -201,26 +259,25 @@
       to { transform: rotate(360deg); }
     }
 
-    @media (max-width: 720px) {
-      .brand-sub, .btn-outline {
-        display: none;
-      }
-      .topbar {
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .brand-badge {
-        font-size: 13px;
-        padding: 6px 8px;
-      }
-      .tab-btn {
-        font-size: 12px;
-        padding: 6px 10px;
-      }
-      .btn-line {
-        font-size: 12px;
-        padding: 6px 10px;
-      }
+    .fallback-link {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: var(--leo-green);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .brand-title { display: none; }
+      .nav-arrow { width: 34px; height: 34px; font-size: 16px; }
+      .nav-arrow.prev { left: 6px; }
+      .nav-arrow.next { right: 6px; }
+      .tab-btn { padding: 6px 9px; font-size: 12px; }
+      .btn-line { padding: 6px 9px; font-size: 11.5px; }
     }
   </style>
 </head>
@@ -229,88 +286,221 @@
   <header class="topbar">
     <div class="brand">
       <span class="brand-badge">LEOWOOD</span>
-      <span class="brand-sub">Floor &amp; Door Solution</span>
+      <span class="brand-title">Flipbook Catalog</span>
     </div>
 
-    <div class="switcher" role="tablist" aria-label="เลือกแคตตาล็อก">
-      <button id="tab-floor" class="tab-btn active" type="button" onclick="selectCatalog('floor')">
-        ไม้พื้น (Floor)
+    <div class="switcher" role="tablist">
+      <button id="tab-floor" class="tab-btn active" type="button" onclick="loadBook('floor')">
+        ไม้พื้น
       </button>
-      <button id="tab-door" class="tab-btn" type="button" onclick="selectCatalog('door')">
-        ประตู (Door)
+      <button id="tab-door" class="tab-btn" type="button" onclick="loadBook('door')">
+        ประตู
       </button>
     </div>
 
-    <div class="actions">
-      <a id="openPdfBtn" class="btn-outline" href="#" target="_blank" rel="noopener">
-        เปิดไฟล์ PDF
-      </a>
-      <a class="btn-line" href="https://line.me/R/ti/p/%40leowood" target="_blank" rel="noopener">
-        แชท @leowood
-      </a>
-    </div>
+    <a class="btn-line" href="https://line.me/R/ti/p/%40leowood" target="_blank" rel="noopener">
+      แชท LINE
+    </a>
   </header>
 
-  <main class="viewer-container">
-    <div id="loadingBox" class="loading-overlay">
-      <div class="spinner"></div>
-      <div id="loadingText">กำลังโหลดแคตตาล็อก...</div>
+  <main class="stage">
+    <button class="nav-arrow prev" type="button" aria-label="หน้าก่อนหน้า" onclick="prevPage()">&#8249;</button>
+    <div id="bookMount"></div>
+    <button class="nav-arrow next" type="button" aria-label="หน้าถัดไป" onclick="nextPage()">&#8250;</button>
+
+    <div id="statusBox" class="overlay-box">
+      <div class="spinner" id="statusSpinner"></div>
+      <div id="statusText">กำลังเตรียมหน้าหนังสือ...</div>
+      <a id="fallbackOpen" class="fallback-link hidden" href="#" target="_blank" rel="noopener">
+        เปิดไฟล์ PDF บน Google Drive แทน
+      </a>
     </div>
-    <iframe id="catalogFrame" src="" title="LEOWOOD PDF Catalog" allow="autoplay"></iframe>
   </main>
 
+  <footer class="bottombar">
+    <div class="page-indicator" id="pageInfo">หน้า - / -</div>
+    <div class="ctrl-group">
+      <button class="ctrl-btn" type="button" onclick="prevPage()">ก่อนหน้า</button>
+      <button class="ctrl-btn" type="button" onclick="nextPage()">ถัดไป</button>
+    </div>
+  </footer>
+
   <script>
-    const DRIVE_CATALOGS = {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+    // ใช้ File ID จากลิงก์ Google Drive ของคุณโดยตรง
+    const BOOKS = {
       floor: {
-        fileId: https://drive.google.com/file/d/1RTygv1VL6Xy3bjMnsgrnIaBvKqL9002u/view?usp=sharing
-        label: https://drive.google.com/file/d/1RTygv1VL6Xy3bjMnsgrnIaBvKqL9002u/view?usp=sharing
+        fileId: '18_Apjucm6oDklYV2cXcUH__TdB5zepWg',
+        title: 'แคตตาล็อกไม้พื้น (Floor Solution)'
       },
       door: {
-        fileId: https://drive.google.com/file/d/1RTygv1VL6Xy3bjMnsgrnIaBvKqL9002u/view?usp=sharing
-        label: https://drive.google.com/file/d/1RTygv1VL6Xy3bjMnsgrnIaBvKqL9002u/view?usp=sharing
+        fileId: '1YTZsvIyZS2QdSYFnkzy52EVHp3aQR_9V',
+        title: 'แคตตาล็อกประตู (Door Solution)'
       }
     };
 
-    const frameEl = document.getElementById('catalogFrame');
-    const loadingEl = document.getElementById('loadingBox');
-    const loadingTextEl = document.getElementById('loadingText');
-    const openPdfBtnEl = document.getElementById('openPdfBtn');
+    let pageFlipInstance = null;
+    let currentKey = 'floor';
 
-    function getPreviewUrl(fileId) {
-      return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview';
+    function getDriveDownloadUrl(fileId) {
+      return 'https://drive.google.com/uc?export=download&id=' + encodeURIComponent(fileId);
     }
 
-    function getViewUrl(fileId) {
+    function getDriveViewUrl(fileId) {
       return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/view';
     }
 
-    function selectCatalog(key) {
-      const targetKey = DRIVE_CATALOGS[key] ? key : 'floor';
-      const item = DRIVE_CATALOGS[targetKey];
+    function showStatus(msg, showSpinner = true, fallbackUrl = '') {
+      const box = document.getElementById('statusBox');
+      const spinner = document.getElementById('statusSpinner');
+      const text = document.getElementById('statusText');
+      const link = document.getElementById('fallbackOpen');
 
-      document.getElementById('tab-floor').classList.toggle('active', targetKey === 'floor');
-      document.getElementById('tab-door').classList.toggle('active', targetKey === 'door');
+      box.classList.remove('hidden');
+      spinner.style.display = showSpinner ? 'block' : 'none';
+      text.textContent = msg;
 
-      loadingTextEl.textContent = item.label;
-      loadingEl.classList.remove('hidden');
-
-      openPdfBtnEl.href = getViewUrl(item.fileId);
-      frameEl.src = getPreviewUrl(item.fileId);
+      if (fallbackUrl) {
+        link.href = fallbackUrl;
+        link.classList.remove('hidden');
+      } else {
+        link.classList.add('hidden');
+      }
     }
 
-    frameEl.addEventListener('load', () => {
-      setTimeout(() => {
-        loadingEl.classList.add('hidden');
-      }, 400);
-    });
+    function hideStatus() {
+      document.getElementById('statusBox').classList.add('hidden');
+    }
 
-    setTimeout(() => {
-      loadingEl.classList.add('hidden');
-    }, 3500);
+    function destroyBook() {
+      if (pageFlipInstance) {
+        try {
+          pageFlipInstance.destroy();
+        } catch (e) {}
+        pageFlipInstance = null;
+      }
+      document.getElementById('bookMount').innerHTML = '';
+    }
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const startTab = urlParams.get('tab') === 'door' ? 'door' : 'floor';
-    selectCatalog(startTab);
+    async function loadBook(key) {
+      currentKey = BOOKS[key] ? key : 'floor';
+      const book = BOOKS[currentKey];
+
+      document.getElementById('tab-floor').classList.toggle('active', currentKey === 'floor');
+      document.getElementById('tab-door').classList.toggle('active', currentKey === 'door');
+
+      destroyBook();
+      showStatus('กำลังโหลด ' + book.title + '...', true);
+
+      try {
+        const pdfUrl = getDriveDownloadUrl(book.fileId);
+        const loadingTask = pdfjsLib.getDocument({ url: pdfUrl, withCredentials: false });
+        const pdfDoc = await loadingTask.promise;
+        const totalPages = pdfDoc.numPages;
+
+        const firstPage = await pdfDoc.getPage(1);
+        const baseViewport = firstPage.getViewport({ scale: 1 });
+        const ratio = baseViewport.width / baseViewport.height;
+
+        const stage = document.querySelector('.stage');
+        const isMobile = window.innerWidth < 768;
+        const availW = stage.clientWidth - (isMobile ? 24 : 110);
+        const availH = stage.clientHeight - 24;
+
+        let pageW, pageH;
+        if (isMobile) {
+          pageW = Math.min(availW, availH * ratio);
+          pageH = pageW / ratio;
+        } else {
+          const singleW = availW / 2;
+          if (singleW / ratio <= availH) {
+            pageW = singleW;
+            pageH = singleW / ratio;
+          } else {
+            pageH = availH;
+            pageW = availH * ratio;
+          }
+        }
+
+        const pageElements = [];
+        const renderScale = Math.min(2, (window.devicePixelRatio || 1) * (pageW / baseViewport.width));
+
+        for (let p = 1; p <= totalPages; p++) {
+          showStatus('กำลังจัดหน้าหนังสือ ' + p + ' / ' + totalPages + '...', true);
+          const page = await pdfDoc.getPage(p);
+          const viewport = page.getViewport({ scale: renderScale });
+
+          const pageDiv = document.createElement('div');
+          pageDiv.className = 'book-page';
+          pageDiv.style.width = Math.round(pageW) + 'px';
+          pageDiv.style.height = Math.round(pageH) + 'px';
+
+          const canvas = document.createElement('canvas');
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          const ctx = canvas.getContext('2d');
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+          pageDiv.appendChild(canvas);
+          pageElements.push(pageDiv);
+        }
+
+        const bookContainer = document.createElement('div');
+        bookContainer.id = 'flipbook';
+        document.getElementById('bookMount').appendChild(bookContainer);
+
+        pageFlipInstance = new St.PageFlip(bookContainer, {
+          width: Math.round(pageW),
+          height: Math.round(pageH),
+          size: 'fixed',
+          minWidth: 200,
+          maxWidth: 1200,
+          minHeight: 260,
+          maxHeight: 1600,
+          showCover: true,
+          mobileScrollSupport: false,
+          useMouseEvents: true,
+          swipeDistance: 25
+        });
+
+        pageFlipInstance.loadFromHTML(pageElements);
+
+        const updateCounter = () => {
+          const idx = pageFlipInstance.getCurrentPageIndex() + 1;
+          document.getElementById('pageInfo').textContent = 'หน้า ' + idx + ' / ' + totalPages;
+        };
+
+        pageFlipInstance.on('flip', updateCounter);
+        updateCounter();
+        hideStatus();
+      } catch (err) {
+        // กรณี Google Drive บล็อกการดึงไฟล์ตรงข้ามโดเมน (CORS) หรือไฟล์ขนาดใหญ่ ให้เปิดผ่าน Drive Preview อัตโนมัติ
+        destroyBook();
+        const iframe = document.createElement('iframe');
+        iframe.src = 'https://drive.google.com/file/d/' + encodeURIComponent(book.fileId) + '/preview';
+        iframe.style.width = '100%';
+        iframe.style.height = '100%';
+        iframe.style.border = 'none';
+        iframe.style.background = '#ffffff';
+        document.getElementById('bookMount').appendChild(iframe);
+        document.getElementById('pageInfo').textContent = book.title;
+        hideStatus();
+      }
+    }
+
+    function prevPage() {
+      if (pageFlipInstance) pageFlipInstance.flipPrev();
+    }
+
+    function nextPage() {
+      if (pageFlipInstance) pageFlipInstance.flipNext();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const startKey = params.get('tab') === 'door' ? 'door' : 'floor';
+    loadBook(startKey);
   </script>
 </body>
 </html>
