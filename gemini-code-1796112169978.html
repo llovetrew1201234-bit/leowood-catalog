@@ -4,107 +4,314 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <title>LEOWOOD E-Catalog | Floor & Door Solution</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html {
-      width: 100%; height: 100%;
-      font-family: 'Prompt', sans-serif;
-      background: #1a1a1a;
-      display: flex; flex-direction: column;
+    :root {
+      --leo-green: #154734;
+      --leo-green-dark: #0d2f22;
+      --leo-gold: #c59b52;
+      --bg-dark: #141716;
+      --surface: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
       overflow: hidden;
     }
-    header {
-      background: #ffffff;
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 3px solid var(--leo-gold);
       padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between;
-      border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      z-index: 10;
-      gap: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+      z-index: 20;
+      flex-shrink: 0;
     }
+
     .brand {
-      font-weight: 600; font-size: 16px; color: #1b4332;
-      letter-spacing: 0.5px; white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
     }
-    .tabs {
-      display: flex; gap: 6px; background: #f3f4f6;
-      padding: 4px; border-radius: 10px;
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--leo-green), var(--leo-green-dark));
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.8px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      line-height: 1;
+      border: 1px solid rgba(197, 155, 82, 0.5);
     }
+
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .switcher {
+      display: inline-flex;
+      background: #eef1f0;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
     .tab-btn {
-      border: none; background: transparent;
-      padding: 7px 14px; border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #374151;
       font-family: 'Prompt', sans-serif;
-      font-size: 13px; font-weight: 500; color: #4b5563;
-      cursor: pointer; transition: all 0.2s;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.2s ease;
       white-space: nowrap;
     }
+
     .tab-btn.active {
-      background: #1b4332; color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+      background: var(--leo-green);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 71, 52, 0.3);
     }
-    .open-direct {
-      font-size: 12px; color: #1b4332; text-decoration: none;
-      border: 1px solid #1b4332; padding: 6px 10px; border-radius: 7px;
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--leo-green);
+      background: #ffffff;
+      border: 1.5px solid var(--leo-green);
+      padding: 6px 11px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
       white-space: nowrap;
     }
-    .viewer-wrap {
-      flex: 1; width: 100%; height: 100%; position: relative;
+
+    .btn-outline:hover {
+      background: #f2f7f5;
     }
+
+    .btn-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #06c755;
+      padding: 7px 12px;
+      border-radius: 8px;
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn-line:hover {
+      opacity: 0.92;
+    }
+
+    .viewer-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      background: #1c1f1e;
+    }
+
     iframe {
-      width: 100%; height: 100%; border: none; display: block;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+      background: #242827;
     }
-    @media (max-width: 480px) {
-      .brand { font-size: 14px; }
-      .tab-btn { padding: 6px 10px; font-size: 12px; }
-      .open-direct { display: none; }
+
+    .loading-overlay {
+      position: absolute;
+      inset: 0;
+      background: #1c1f1e;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: #e5e7eb;
+      font-size: 14px;
+      z-index: 10;
+      transition: opacity 0.25s ease;
+    }
+
+    .loading-overlay.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid rgba(255, 255, 255, 0.16);
+      border-top-color: var(--leo-gold);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media (max-width: 720px) {
+      .brand-sub, .btn-outline {
+        display: none;
+      }
+      .topbar {
+        padding: 8px 10px;
+        gap: 8px;
+      }
+      .brand-badge {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+      .tab-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+      .btn-line {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand">LEOWOOD</div>
-    <div class="tabs">
-      <button class="tab-btn active" onclick="switchCatalog('floor', this)">แคตตาล็อกไม้พื้น</button>
-      <button class="tab-btn" onclick="switchCatalog('door', this)">แคตตาล็อกประตู</button>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">LEOWOOD</span>
+      <span class="brand-sub">Floor &amp; Door Solution</span>
     </div>
-    <a id="directLink" class="open-direct" href="CL_Floor_รวม.pdf" target="_blank">เปิดเต็มจอ</a>
+
+    <div class="switcher" role="tablist" aria-label="เลือกแคตตาล็อก">
+      <button id="tab-floor" class="tab-btn active" type="button" onclick="selectCatalog('floor')">
+        ไม้พื้น (Floor)
+      </button>
+      <button id="tab-door" class="tab-btn" type="button" onclick="selectCatalog('door')">
+        ประตู (Door)
+      </button>
+    </div>
+
+    <div class="actions">
+      <a id="openPdfBtn" class="btn-outline" href="#" target="_blank" rel="noopener">
+        เปิดไฟล์ PDF
+      </a>
+      <a class="btn-line" href="https://line.me/R/ti/p/%40leowood" target="_blank" rel="noopener">
+        แชท @leowood
+      </a>
+    </div>
   </header>
 
-  <div class="viewer-wrap">
-    <!-- ใช้ Google Docs Viewer ครอบเพื่อให้เปิดอ่านบนมือถือ iOS/Android ใน LINE In-App Browser ได้ลื่น ไม่บังคับดาวน์โหลด -->
-    <iframe id="pdfFrame" src=""></iframe>
-  </div>
+  <main class="viewer-container">
+    <div id="loadingBox" class="loading-overlay">
+      <div class="spinner"></div>
+      <div id="loadingText">กำลังโหลดแคตตาล็อก...</div>
+    </div>
+    <iframe id="catalogFrame" src="" title="LEOWOOD PDF Catalog" allow="autoplay"></iframe>
+  </main>
 
   <script>
-    // ใส่ชื่อไฟล์หรือ URL เต็มของไฟล์ PDF ทั้ง 2 เล่มตรงนี้
-    const CATALOGS = {
-      floor: 'CL_Floor_รวม.pdf',
-      door: 'Door_ปก-รวม.pdf'
+    // นำ File ID จากลิงก์ Google Drive ของแต่ละไฟล์มาใส่ตรงนี้
+    const DRIVE_CATALOGS = {
+      floor: {
+        fileId: https://drive.google.com/file/d/18_Apjucm6oDklYV2cXcUH__TdB5zepWg/view?usp=sharing
+        label: 'กำลังโหลดแคตตาล็อกไม้พื้น (Floor Solution)...'
+      },
+      door: {
+        fileId: https://drive.google.com/file/d/1YTZsvIyZS2QdSYFnkzy52EVHp3aQR_9V/view?usp=sharing
+        label: 'กำลังโหลดแคตตาล็อกประตู (Door Solution)...'
+      }
     };
 
-    function getViewerUrl(pdfPath) {
-      // แปลงเป็น Full URL อัตโนมัติเมื่อขึ้นโฮสต์จริง
-      const fullUrl = new URL(pdfPath, window.location.href).href;
-      return `https://docs.google.com/gview?embedded=true&url=${encodeURIComponent(fullUrl)}`;
+    const frameEl = document.getElementById('catalogFrame');
+    const loadingEl = document.getElementById('loadingBox');
+    const loadingTextEl = document.getElementById('loadingText');
+    const openPdfBtnEl = document.getElementById('openPdfBtn');
+
+    function getPreviewUrl(fileId) {
+      return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview';
     }
 
-    function switchCatalog(type, btn) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      const pdfFile = CATALOGS[type];
-      document.getElementById('pdfFrame').src = getViewerUrl(pdfFile);
-      document.getElementById('directLink').href = pdfFile;
+    function getViewUrl(fileId) {
+      return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/view';
     }
 
-    // โหลดแคตตาล็อกไม้พื้นเป็นหน้าแรก (รองรับ ?tab=door หากต้องการทำลิงก์แยกปุ่มใน Rich Menu)
-    const params = new URLSearchParams(window.location.search);
-    const initialTab = params.get('tab') === 'door' ? 'door' : 'floor';
-    const initialBtn = document.querySelectorAll('.tab-btn')[initialTab === 'door' ? 1 : 0];
-    switchCatalog(initialTab, initialBtn);
+    function selectCatalog(key) {
+      const targetKey = DRIVE_CATALOGS[key] ? key : 'floor';
+      const item = DRIVE_CATALOGS[targetKey];
+
+      document.getElementById('tab-floor').classList.toggle('active', targetKey === 'floor');
+      document.getElementById('tab-door').classList.toggle('active', targetKey === 'door');
+
+      loadingTextEl.textContent = item.label;
+      loadingEl.classList.remove('hidden');
+
+      openPdfBtnEl.href = getViewUrl(item.fileId);
+      frameEl.src = getPreviewUrl(item.fileId);
+    }
+
+    frameEl.addEventListener('load', () => {
+      setTimeout(() => {
+        loadingEl.classList.add('hidden');
+      }, 400);
+    });
+
+    setTimeout(() => {
+      loadingEl.classList.add('hidden');
+    }, 3500);
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const startTab = urlParams.get('tab') === 'door' ? 'door' : 'floor';
+    selectCatalog(startTab);
   </script>
-
 </body>
 </html>
