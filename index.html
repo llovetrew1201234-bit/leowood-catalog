@@ -3,143 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
-  <title>LEOWOOD E-Catalog | Floor & Door Solution</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>LEOWOOD E-Catalog | Floor &amp; Door Solution</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --leo-green: #154734;
       --leo-green-dark: #0d2f22;
       --leo-gold: #c59b52;
       --bg-dark: #141716;
-      --surface: #ffffff;
-      --text-main: #1f2937;
-      --text-muted: #6b7280;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
+      margin: 0;
+      padding: 0;
       font-family: 'Prompt', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg-dark);
-      color: var(--text-main);
-      display: flex;
-      flex-direction: column;
+      background-color: var(--bg-dark);
+      color: #1f2937;
       overflow: hidden;
-    }
-
-    .topbar {
-      background: var(--surface);
-      border-bottom: 3px solid var(--leo-gold);
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
-      z-index: 20;
-      flex-shrink: 0;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
     }
 
     .brand-badge {
       background: linear-gradient(135deg, var(--leo-green), var(--leo-green-dark));
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 15px;
-      letter-spacing: 0.8px;
-      padding: 6px 11px;
-      border-radius: 8px;
-      line-height: 1;
-      border: 1px solid rgba(197, 155, 82, 0.5);
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .switcher {
-      display: inline-flex;
-      background: #eef1f0;
-      padding: 4px;
-      border-radius: 10px;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .tab-btn {
-      border: none;
-      background: transparent;
-      color: #374151;
-      font-family: 'Prompt', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      border: 1px solid rgba(197, 155, 82, 0.65);
     }
 
     .tab-btn.active {
-      background: var(--leo-green);
+      background-color: var(--leo-green);
       color: #ffffff;
       box-shadow: 0 2px 6px rgba(21, 71, 52, 0.3);
     }
 
-    .viewer-container {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      height: 100%;
-      background: #1c1f1e;
-    }
-
-    iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-      display: block;
-      background: #242827;
-    }
-
-    .loading-overlay {
-      position: absolute;
-      inset: 0;
-      background: #1c1f1e;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      color: #e5e7eb;
-      font-size: 14px;
-      z-index: 10;
-      transition: opacity 0.25s ease;
-    }
-
-    .loading-overlay.hidden {
-      opacity: 0;
-      pointer-events: none;
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .spinner {
@@ -150,98 +58,221 @@
       border-radius: 50%;
       animation: spin 0.8s linear infinite;
     }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    @media (max-width: 720px) {
-      .brand-sub {
-        display: none;
-      }
-      .topbar {
-        padding: 8px 10px;
-        gap: 8px;
-      }
-      .brand-badge {
-        font-size: 13px;
-        padding: 6px 8px;
-      }
-      .tab-btn {
-        font-size: 12px;
-        padding: 6px 12px;
-      }
-    }
   </style>
 </head>
-<body>
-
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-badge">LEOWOOD</span>
-      <span class="brand-sub">Floor &amp; Door Solution</span>
+<body class="flex flex-col w-full h-full">
+  <!-- Top Bar for LINE OA Rich Menu E-Catalog -->
+  <header class="bg-white border-b-[3px] border-[#c59b52] px-3 sm:px-4 py-2.5 flex items-center justify-between gap-2 sm:gap-3 shadow-lg z-20 shrink-0">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <span class="brand-badge text-white font-bold text-sm sm:text-[15px] tracking-wider px-2.5 sm:px-3 py-1.5 rounded-lg leading-none shrink-0">
+        LEOWOOD
+      </span>
+      <span class="hidden md:inline text-xs font-medium text-gray-500 truncate">
+        Floor &amp; Door Solution
+      </span>
     </div>
 
-    <div class="switcher" role="tablist" aria-label="เลือกแคตตาล็อก">
-      <button id="tab-floor" class="tab-btn active" type="button" onclick="selectCatalog('floor')">
+    <!-- Category Switcher Tabs -->
+    <div class="inline-flex bg-[#eef1f0] p-1 rounded-[10px] gap-1 shrink-0" role="tablist" aria-label="เลือกแคตตาล็อก">
+      <button
+        id="tab-floor"
+        class="tab-btn active border-0 bg-transparent text-gray-700 text-xs sm:text-[13px] font-semibold px-2.5 sm:px-3.5 py-1.5 rounded-[7px] cursor-pointer transition-all whitespace-nowrap"
+        type="button"
+        role="tab"
+        aria-selected="true"
+        onclick="selectCatalog('floor')"
+      >
         ไม้พื้น (Floor)
       </button>
-      <button id="tab-door" class="tab-btn" type="button" onclick="selectCatalog('door')">
+      <button
+        id="tab-door"
+        class="tab-btn border-0 bg-transparent text-gray-700 text-xs sm:text-[13px] font-semibold px-2.5 sm:px-3.5 py-1.5 rounded-[7px] cursor-pointer transition-all whitespace-nowrap"
+        type="button"
+        role="tab"
+        aria-selected="false"
+        onclick="selectCatalog('door')"
+      >
         ประตู (Door)
       </button>
     </div>
   </header>
 
-  <main class="viewer-container">
-    <div id="loadingBox" class="loading-overlay">
+  <!-- Full-Height PDF Preview Area -->
+  <main class="relative flex-1 w-full h-full bg-[#1c1f1e] overflow-hidden">
+    <!-- Loading Overlay -->
+    <div
+      id="loadingBox"
+      class="absolute inset-0 bg-[#1c1f1e] flex flex-col items-center justify-center gap-3 text-gray-200 text-sm z-10 transition-opacity duration-200"
+    >
       <div class="spinner"></div>
       <div id="loadingText">กำลังโหลดแคตตาล็อก...</div>
     </div>
-    <iframe id="catalogFrame" src="" title="LEOWOOD PDF Catalog" allow="autoplay"></iframe>
+
+    <!-- Google Drive Embed Iframe -->
+    <iframe
+      id="catalogFrame"
+      src=""
+      title="LEOWOOD PDF Catalog"
+      class="w-full h-full border-0 block bg-[#242827]"
+      allow="autoplay"
+    ></iframe>
+
+    <!-- Sandboxed Preview Fallback Card (shown automatically if iframe cannot load) -->
+    <div
+      id="fallbackCard"
+      class="hidden absolute inset-0 bg-[#181c1a] flex items-center justify-center p-4 sm:p-6 z-15"
+    >
+      <div class="w-full max-w-lg bg-white rounded-2xl border-t-4 border-[#c59b52] shadow-2xl p-5 sm:p-6 text-gray-800">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-[#154734] text-white">
+            LEOWOOD E-CATALOG
+          </span>
+          <span id="fallbackBadge" class="text-xs font-semibold text-[#8f6925] bg-[#c59b52]/15 px-2.5 py-1 rounded-full">
+            Floor Solution
+          </span>
+        </div>
+
+        <h1 id="fallbackTitle" class="text-lg sm:text-xl font-bold text-[#0d2f22] mb-1.5">
+          แคตตาล็อกไม้พื้น (Floor Solution)
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
+          หากหน้าต่างฝังไฟล์ PDF ของ Google Drive ถูกบล็อกในกรอบแสดงผลตัวอย่าง สามารถกดเปิดดูไฟล์ PDF เต็มจอหรือเปิดใน Google Drive ได้ทันที
+        </p>
+
+        <div class="bg-[#f5f6f5] rounded-xl p-3 mb-5 border border-gray-200 text-xs text-gray-700 space-y-1">
+          <div><span class="font-semibold text-[#154734]">Google Drive File ID:</span> <code id="fallbackFileId" class="break-all"></code></div>
+          <div><span class="font-semibold text-[#154734]">ลิงก์สำหรับ Rich Menu:</span> รองรับการเปิดแท็บเริ่มต้นด้วย <code id="fallbackQueryUrl"></code></div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a
+            id="fallbackOpenBtn"
+            href="#"
+            target="_blank"
+            rel="noopener"
+            class="flex-1 min-w-[150px] text-center text-xs sm:text-sm font-semibold text-white bg-[#154734] hover:bg-[#0d2f22] px-4 py-2.5 rounded-xl transition"
+          >
+            เปิดไฟล์ PDF บน Google Drive
+          </a>
+          <button
+            type="button"
+            onclick="retryCatalogLoad()"
+            class="text-xs sm:text-sm font-semibold text-[#154734] border border-[#154734] hover:bg-[#f2f7f5] px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            ลองโหลดใหม่
+          </button>
+        </div>
+      </div>
+    </div>
   </main>
 
   <script>
+    // Google Drive File IDs for LEOWOOD E-Catalog
     const DRIVE_CATALOGS = {
       floor: {
         fileId: '18_Apjucm6oDklYV2cXcUH__TdB5zepWg',
-        label: 'กำลังโหลดแคตตาล็อกไม้พื้น (Floor Solution)...'
+        badge: 'Floor Solution',
+        title: 'แคตตาล็อกไม้พื้น (Floor Solution)',
+        loadingText: 'กำลังโหลดแคตตาล็อกไม้พื้น (Floor Solution)...',
+        queryParam: ''
       },
       door: {
         fileId: '1YTZsvIyZS2QdSYFnkzy52EVHp3aQR_9V',
-        label: 'กำลังโหลดแคตตาล็อกประตู (Door Solution)...'
+        badge: 'Door Solution',
+        title: 'แคตตาล็อกประตู (Door Solution)',
+        loadingText: 'กำลังโหลดแคตตาล็อกประตู (Door Solution)...',
+        queryParam: '?tab=door'
       }
     };
 
     const frameEl = document.getElementById('catalogFrame');
     const loadingEl = document.getElementById('loadingBox');
     const loadingTextEl = document.getElementById('loadingText');
+    const fallbackCardEl = document.getElementById('fallbackCard');
+    const fallbackBadgeEl = document.getElementById('fallbackBadge');
+    const fallbackTitleEl = document.getElementById('fallbackTitle');
+    const fallbackFileIdEl = document.getElementById('fallbackFileId');
+    const fallbackQueryUrlEl = document.getElementById('fallbackQueryUrl');
+    const fallbackOpenBtnEl = document.getElementById('fallbackOpenBtn');
+
+    let activeKey = 'floor';
+    let loadTimer = null;
 
     function getPreviewUrl(fileId) {
       return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/preview';
     }
 
+    function getViewUrl(fileId) {
+      return 'https://drive.google.com/file/d/' + encodeURIComponent(fileId) + '/view';
+    }
+
+    function updateFallbackInfo(key, item) {
+      fallbackBadgeEl.textContent = item.badge;
+      fallbackTitleEl.textContent = item.title;
+      fallbackFileIdEl.textContent = item.fileId;
+      fallbackOpenBtnEl.href = getViewUrl(item.fileId);
+
+      const baseNoQuery = window.location.href.split('?')[0];
+      fallbackQueryUrlEl.textContent = baseNoQuery + item.queryParam;
+    }
+
+    function showFallbackCard() {
+      loadingEl.classList.add('hidden');
+      fallbackCardEl.classList.remove('hidden');
+    }
+
     function selectCatalog(key) {
-      const targetKey = DRIVE_CATALOGS[key] ? key : 'floor';
-      const item = DRIVE_CATALOGS[targetKey];
+      try {
+        activeKey = DRIVE_CATALOGS[key] ? key : 'floor';
+        const item = DRIVE_CATALOGS[activeKey];
 
-      document.getElementById('tab-floor').classList.toggle('active', targetKey === 'floor');
-      document.getElementById('tab-door').classList.toggle('active', targetKey === 'door');
+        const floorTab = document.getElementById('tab-floor');
+        const doorTab = document.getElementById('tab-door');
+        floorTab.classList.toggle('active', activeKey === 'floor');
+        doorTab.classList.toggle('active', activeKey === 'door');
+        floorTab.setAttribute('aria-selected', activeKey === 'floor' ? 'true' : 'false');
+        doorTab.setAttribute('aria-selected', activeKey === 'door' ? 'true' : 'false');
 
-      loadingTextEl.textContent = item.label;
-      loadingEl.classList.remove('hidden');
+        updateFallbackInfo(activeKey, item);
 
-      frameEl.src = getPreviewUrl(item.fileId);
+        fallbackCardEl.classList.add('hidden');
+        loadingTextEl.textContent = item.loadingText;
+        loadingEl.classList.remove('hidden');
+
+        if (loadTimer) {
+          clearTimeout(loadTimer);
+        }
+
+        frameEl.src = getPreviewUrl(item.fileId);
+
+        // If Google Drive preview is blocked or slow inside a sandboxed iframe, show clean fallback card
+        loadTimer = setTimeout(() => {
+          showFallbackCard();
+        }, 3200);
+      } catch (err) {
+        showFallbackCard();
+      }
+    }
+
+    function retryCatalogLoad() {
+      selectCatalog(activeKey);
     }
 
     frameEl.addEventListener('load', () => {
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+      }
       setTimeout(() => {
         loadingEl.classList.add('hidden');
-      }, 400);
+      }, 300);
     });
 
-    setTimeout(() => {
-      loadingEl.classList.add('hidden');
-    }, 3500);
+    frameEl.addEventListener('error', () => {
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+      }
+      showFallbackCard();
+    });
 
     const urlParams = new URLSearchParams(window.location.search);
     const startTab = urlParams.get('tab') === 'door' ? 'door' : 'floor';
